@@ -7,6 +7,7 @@
 $ErrorActionPreference = 'Stop'
 $projectRoot = Split-Path $PSScriptRoot -Parent
 & (Join-Path $PSScriptRoot 'Install-WinSparkle.ps1')
+$codexFolder = & (Join-Path $PSScriptRoot 'Install-Codex.ps1')
 if (-not $OutputDirectory) { $OutputDirectory = Join-Path $projectRoot 'artifacts' }
 $OutputDirectory = [IO.Path]::GetFullPath($OutputDirectory)
 New-Item -ItemType Directory -Force -Path $OutputDirectory | Out-Null
@@ -24,6 +25,10 @@ if (-not $ClientDirectory) {
 $ClientDirectory = [IO.Path]::GetFullPath($ClientDirectory)
 $executable = Join-Path $ClientDirectory 'SchoolMessenger.exe'
 if (-not (Test-Path -LiteralPath $executable) -or (Get-Item -LiteralPath $executable).VersionInfo.ProductVersion.Split('+')[0] -ne $version) { throw 'Published desktop executable/version mismatch.' }
+# The teacher program's Codex connection uses this bundled Codex (codex\codex.exe); its Apache-2.0 notices go along.
+New-Item -ItemType Directory -Force -Path (Join-Path $ClientDirectory 'codex'), (Join-Path $ClientDirectory 'licenses\Codex') | Out-Null
+Copy-Item -LiteralPath (Join-Path $codexFolder 'codex.exe') -Destination (Join-Path $ClientDirectory 'codex\codex.exe') -Force
+foreach ($notice in 'LICENSE', 'NOTICE') { Copy-Item -LiteralPath (Join-Path $codexFolder $notice) -Destination (Join-Path $ClientDirectory "licenses\Codex\$notice") -Force }
 # Reject private data and server executables before recursive packaging.
 $privateFiles = Get-ChildItem -LiteralPath $ClientDirectory -Recurse -File | Where-Object { $_.Name -match '(?i)(\.db($|-)|\.sqlite3?($|-)|\.dpapi$|\.pfx$|\.pem$|\.key$|^login\.dat$|^\.env|^preferences\.json$|^draft|^appsettings\.|^secrets\.json$|SchoolMessenger\.(Server|AnnouncementServer)\.exe$)' }
 if ($privateFiles) { throw 'Private data or server configuration found in installer input.' }

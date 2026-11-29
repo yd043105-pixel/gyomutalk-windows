@@ -16,3 +16,7 @@ WinSparkle 0.9.4 — MIT license and bundled third-party notices. Copies of COPY
 ## School connection QR codes
 
 QRCoder 1.6.0 (administrator program) — MIT license. https://github.com/codebude/QRCoder
+
+## Codex (AI connection)
+
+OpenAI Codex 0.169.0 (`codex\codex.exe`, teacher program) — Apache License 2.0. LICENSE and NOTICE are shipped in licenses/Codex. https://github.com/openai/codex
