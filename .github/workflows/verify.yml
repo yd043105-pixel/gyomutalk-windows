@@ -44,7 +44,7 @@ jobs:
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
         with:
           repository: yd043105-pixel/gyomutalk-server
-          ref: 6a8d8880c19195136bb636875fbf5a582c4de5c1
+          ref: ab2ad3014fd956e86a5ec54062f08da9ae7a82f3
           path: .test-services
           persist-credentials: false
       - name: Verify compact submission cards in the actual Windows app
